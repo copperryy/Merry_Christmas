@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,9 +51,7 @@ body {
 }
 
 @keyframes snow {
-  to {
-    background-position:0 220px;
-  }
+  to { background-position:0 220px; }
 }
 
 .wrap {
@@ -283,24 +282,24 @@ button:focus-visible {
   display:none!important;
 }
 
-/* SECOND PAGE: MOVED TEXT DOWN */
+/* SECOND PAGE POSITIONING */
 
 #ask {
-  padding-top:35px;
+  padding-top:55px;
 }
 
 #ask .sub {
-  margin-top:32px;
-  margin-bottom:30px;
+  margin-top:38px;
+  margin-bottom:35px;
 }
 
 #ask .divider {
-  margin:30px auto;
+  margin:35px auto;
 }
 
 #ask .question {
-  margin-top:30px;
-  margin-bottom:32px;
+  margin-top:35px;
+  margin-bottom:35px;
 }
 
 @media(max-width:480px) {
@@ -309,17 +308,10 @@ button:focus-visible {
     padding:30px 15px 24px;
   }
 
-  .tv {
-    padding:9px;
-  }
+  .tv { padding:9px; }
+  .bezel { padding:8px; }
 
-  .bezel {
-    padding:8px;
-  }
-
-  .question {
-    font-size:26px;
-  }
+  .question { font-size:26px; }
 
   button {
     font-size:9px;
@@ -327,7 +319,7 @@ button:focus-visible {
   }
 
   #ask {
-    padding-top:25px;
+    padding-top:35px;
   }
 }
 </style>
@@ -339,144 +331,140 @@ button:focus-visible {
 
 <main class="wrap">
 
-  <p class="eyebrow">✦ A CHRISTMAS MESSAGE ✦</p>
+<p class="eyebrow">✦ A CHRISTMAS MESSAGE ✦</p>
 
-  <div class="tv">
-    <div class="bezel">
+<div class="tv">
+<div class="bezel">
 
-      <section class="screen" aria-live="polite">
+<section class="screen" aria-live="polite">
 
-        <!-- FIRST PAGE -->
+<!-- FIRST PAGE -->
 
-        <div class="content" id="intro">
+<div class="content" id="intro">
 
-          <div class="pixel-tree">🎄</div>
+<div class="pixel-tree">🎄</div>
 
-          <p class="tiny">DECEMBER 25 // A LITTLE SURPRISE</p>
+<p class="tiny">DECEMBER 25 // A LITTLE SURPRISE</p>
 
-          <h1>Hey, Yuki.</h1>
+<h1>Hey, Yuki.</h1>
 
-          <p class="sub">
-            I made a tiny corner of the universe just for you.
-          </p>
+<p class="sub">
+I made a tiny corner of the universe just for you.
+</p>
 
-          <div class="divider"></div>
+<div class="divider"></div>
 
-          <p class="question">
-            Merry Christmas<br>♡
-          </p>
+<p class="question">
+Merry Christmas<br>♡
+</p>
 
-          <p class="sub" style="font-size:22px">
-            There's something I've been wanting to ask you...
-          </p>
+<p class="sub" style="font-size:22px">
+There's something I've been wanting to ask you...
+</p>
 
-          <button class="yes" id="revealQuestion">
-            OPEN YOUR MESSAGE
-          </button>
+<button class="yes" id="revealQuestion">
+OPEN YOUR MESSAGE
+</button>
 
-        </div>
-
-
-        <!-- SECOND PAGE -->
-
-        <div class="content hidden" id="ask">
-
-          <div class="pixel-tree">❄️ ❤️ ❄️</div>
-
-          <p class="tiny">ONE QUESTION, FROM ME TO YOU</p>
-
-          <h1>Yuki,</h1>
-
-          <p class="sub" style="font-size:23px;line-height:1.4">
-            You make ordinary days feel a little more magical.
-            I'd love to make more memories with you.
-          </p>
-
-          <div class="divider"></div>
-
-          <p class="question">
-            Will you be my girlfriend?
-          </p>
-
-          <div class="buttons">
-
-            <button class="yes" id="yesBtn">
-              YES ♡
-            </button>
-
-            <button class="no" id="noBtn">
-              NOT SURE
-            </button>
-
-          </div>
-
-          <p class="status" id="answerStatus"></p>
-
-        </div>
+</div>
 
 
-        <!-- THIRD PAGE -->
+<!-- SECOND PAGE -->
 
-        <div class="content hidden" id="accepted">
+<div class="content hidden" id="ask">
 
-          <div class="pixel-tree">💗 ✨ 💗</div>
+<div class="pixel-tree">❄️ ❤️ ❄️</div>
 
-          <p class="tiny">NEW PLAYER TWO UNLOCKED?</p>
+<p class="tiny">ONE QUESTION, FROM ME TO YOU</p>
 
-          <h1>You made<br>my Christmas.</h1>
+<h1>Yuki,</h1>
 
-          <p class="sub">
-            Thank you, Yuki. Here's to little adventures,
-            silly laughs, and a whole lot of happy moments. ♡
-          </p>
+<p class="sub" style="font-size:23px;line-height:1.4">
+You make ordinary days feel a little more magical.
+I'd love to make more memories with you.
+</p>
 
-          <button class="gift" id="showGift">
-            YOUR LITTLE PRESENT ↓
-          </button>
+<div class="divider"></div>
 
-          <div class="gift-art hidden" id="giftArt">
-            🎁
-          </div>
+<p class="question">
+Will you be my girlfriend?
+</p>
 
-          <p class="gift-copy hidden" id="giftCopy">
-            A tiny promise: one cozy date, one treat of your choice,
-            and my best effort to make you smile.
-            Merry Christmas, Yuki. ♡
-          </p>
+<div class="buttons">
 
-        </div>
+<button class="yes" id="yesBtn">
+YES ♡
+</button>
 
-      </section>
+<button class="no" id="noBtn">
+NOT SURE
+</button>
 
-      <div class="controls">
-        <span><i class="led"></i>ON AIR</span>
-        <span>YUKI-TV&nbsp; // &nbsp;CH 12</span>
-        <span class="knob"></span>
-      </div>
+</div>
 
-    </div>
-  </div>
+<p class="status" id="answerStatus"></p>
 
-  <div class="stand"></div>
+</div>
 
-  <button class="sound" id="soundBtn">
-    ♫ TURN ON THE LITTLE CHRISTMAS MELODY
-  </button>
 
-  <p class="foot">
-    made with a little courage & a lot of care
-  </p>
+<!-- THIRD PAGE -->
+
+<div class="content hidden" id="accepted">
+
+<div class="pixel-tree">💗 ✨ 💗</div>
+
+<p class="tiny">NEW PLAYER TWO UNLOCKED?</p>
+
+<h1>You made<br>my Christmas.</h1>
+
+<p class="sub">
+Thank you, Yuki. Here's to little adventures,
+silly laughs, and a whole lot of happy moments. ♡
+</p>
+
+<button class="gift" id="showGift">
+YOUR LITTLE PRESENT ↓
+</button>
+
+<div class="gift-art hidden" id="giftArt">🎁</div>
+
+<p class="gift-copy hidden" id="giftCopy">
+A tiny promise: one cozy date, one treat of your choice,
+and my best effort to make you smile.
+Merry Christmas, Yuki. ♡
+</p>
+
+</div>
+
+</section>
+
+<div class="controls">
+<span><i class="led"></i>ON AIR</span>
+<span>YUKI-TV&nbsp; // &nbsp;CH 12</span>
+<span class="knob"></span>
+</div>
+
+</div>
+</div>
+
+<div class="stand"></div>
+
+<button class="sound" id="soundBtn">
+♫ TAP TO PLAY CHRISTMAS MELODY
+</button>
+
+<p class="foot">
+made with a little courage & a lot of care
+</p>
 
 </main>
 
 
 <script>
 
+// PAGE NAVIGATION
 
 const $ = id => document.getElementById(id);
-
-
-// PAGE NAVIGATION
 
 function show(id) {
   ['intro', 'ask', 'accepted'].forEach(x => {
@@ -503,13 +491,14 @@ $('showGift').addEventListener('click', () => {
 });
 
 
-// CHRISTMAS MUSIC PLAYER
+// SINGLE CHRISTMAS MUSIC PLAYER
 
 let audioCtx = null;
-let melodyTimer = null;
-let noteIndex = 0;
 let musicPlaying = false;
-let startingMusic = false;
+let musicStarting = false;
+let musicTimer = null;
+let nextNoteTime = 0;
+let noteIndex = 0;
 
 const notes = [
   523.25, 659.25, 783.99, 659.25,
@@ -519,10 +508,11 @@ const notes = [
 ];
 
 
-// PLAY ONE NOTE
+// PLAY NOTE
 
-function playNote(freq, duration = 0.32) {
-  if (!audioCtx || audioCtx.state !== 'running') return;
+function playNote(freq, time, duration = 0.34) {
+
+  if (!audioCtx) return;
 
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -530,37 +520,57 @@ function playNote(freq, duration = 0.32) {
   osc.type = 'triangle';
   osc.frequency.value = freq;
 
-  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.035,
-    audioCtx.currentTime + 0.025
-  );
+  gain.gain.setValueAtTime(0.0001, time);
+  gain.gain.linearRampToValueAtTime(0.035, time + 0.025);
   gain.gain.exponentialRampToValueAtTime(
     0.0001,
-    audioCtx.currentTime + duration
+    time + duration
   );
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
 
-  osc.start();
-  osc.stop(audioCtx.currentTime + duration + 0.02);
+  osc.start(time);
+  osc.stop(time + duration + 0.03);
 }
 
 
-// START MUSIC - ONLY ONE PLAYER ALLOWED
+// SCHEDULE NOTES
+
+function scheduleMusic() {
+
+  if (!musicPlaying || !audioCtx) return;
+
+  while (nextNoteTime < audioCtx.currentTime + 0.15) {
+
+    const freq = notes[noteIndex % notes.length];
+
+    playNote(freq, nextNoteTime, 0.34);
+
+    if (noteIndex % 4 === 0) {
+      playNote(freq / 2, nextNoteTime, 0.42);
+    }
+
+    nextNoteTime += 0.42;
+    noteIndex++;
+  }
+}
+
+
+// START MUSIC
 
 async function startMusic() {
 
-  if (musicPlaying || startingMusic) return;
+  if (musicPlaying || musicStarting) return;
 
-  startingMusic = true;
+  musicStarting = true;
 
   try {
 
     if (!audioCtx) {
       audioCtx = new (
-        window.AudioContext || window.webkitAudioContext
+        window.AudioContext ||
+        window.webkitAudioContext
       )();
     }
 
@@ -570,42 +580,22 @@ async function startMusic() {
 
     musicPlaying = true;
     noteIndex = 0;
+    nextNoteTime = audioCtx.currentTime + 0.05;
 
-    // Play immediately
-    playNote(notes[noteIndex]);
+    scheduleMusic();
 
-    // Add a gentle bass note
-    playNote(notes[noteIndex] / 2, 0.42);
-
-    noteIndex++;
-
-    // Continue the melody exactly once
-    melodyTimer = setInterval(() => {
-
-      if (!audioCtx || audioCtx.state !== 'running') return;
-
-      const currentNote = notes[noteIndex % notes.length];
-
-      playNote(currentNote, 0.36);
-
-      if (noteIndex % 4 === 0) {
-        playNote(currentNote / 2, 0.42);
-      }
-
-      noteIndex++;
-
-    }, 420);
+    musicTimer = setInterval(scheduleMusic, 50);
 
     $('soundBtn').textContent =
       '♫ CHRISTMAS MELODY IS PLAYING — TURN OFF';
 
   } catch (error) {
 
-    console.log('Music could not start:', error);
+    console.error('Music error:', error);
 
   } finally {
 
-    startingMusic = false;
+    musicStarting = false;
 
   }
 }
@@ -617,10 +607,10 @@ async function stopMusic() {
 
   if (!musicPlaying) return;
 
-  clearInterval(melodyTimer);
-  melodyTimer = null;
-
   musicPlaying = false;
+
+  clearInterval(musicTimer);
+  musicTimer = null;
 
   if (audioCtx) {
     await audioCtx.close();
@@ -628,19 +618,18 @@ async function stopMusic() {
   }
 
   $('soundBtn').textContent =
-    '♫ TURN ON THE LITTLE CHRISTMAS MELODY';
+    '♫ TAP TO PLAY CHRISTMAS MELODY';
 }
 
 
-// TRY AUTOPLAY ON PAGE LOAD
+// AUTOPLAY ATTEMPT
 
 window.addEventListener('load', () => {
   startMusic();
 });
 
 
-// FIRST INTERACTION FALLBACK
-// IMPORTANT: Ignore the music button here to prevent double toggling.
+// FIRST USER INTERACTION FALLBACK
 
 document.addEventListener('pointerdown', (event) => {
 
@@ -651,11 +640,11 @@ document.addEventListener('pointerdown', (event) => {
 }, { once: true });
 
 
-// MUSIC BUTTON ON/OFF
+// MUSIC BUTTON
 
 $('soundBtn').addEventListener('click', async () => {
 
-  if (startingMusic) return;
+  if (musicStarting) return;
 
   if (musicPlaying) {
     await stopMusic();
@@ -664,6 +653,7 @@ $('soundBtn').addEventListener('click', async () => {
   }
 
 });
+
 </script>
 
 </body>
