@@ -472,24 +472,21 @@ button:focus-visible {
 
 <script>
 
+
 const $ = id => document.getElementById(id);
 
 
 // PAGE NAVIGATION
 
 function show(id) {
-  ['intro','ask','accepted'].forEach(x => {
-    $(x).classList.toggle('hidden',x !== id);
+  ['intro', 'ask', 'accepted'].forEach(x => {
+    $(x).classList.toggle('hidden', x !== id);
   });
 }
 
-$('revealQuestion').addEventListener('click', () => {
-  show('ask');
-});
+$('revealQuestion').addEventListener('click', () => show('ask'));
 
-$('yesBtn').addEventListener('click', () => {
-  show('accepted');
-});
+$('yesBtn').addEventListener('click', () => show('accepted'));
 
 $('noBtn').addEventListener('click', () => {
   $('answerStatus').textContent =
@@ -506,23 +503,26 @@ $('showGift').addEventListener('click', () => {
 });
 
 
-// CHRISTMAS MUSIC
+// CHRISTMAS MUSIC PLAYER
 
 let audioCtx = null;
 let melodyTimer = null;
 let noteIndex = 0;
 let musicPlaying = false;
+let startingMusic = false;
 
 const notes = [
-  523.25,659.25,783.99,659.25,
-  587.33,659.25,698.46,587.33,
-  523.25,392,440,523.25,
-  493.88,440,392,440
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 659.25, 698.46, 587.33,
+  523.25, 392, 440, 523.25,
+  493.88, 440, 392, 440
 ];
 
-function playNote(freq,duration=.32) {
 
-  if (!audioCtx) return;
+// PLAY ONE NOTE
+
+function playNote(freq, duration = 0.32) {
+  if (!audioCtx || audioCtx.state !== 'running') return;
 
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -530,18 +530,13 @@ function playNote(freq,duration=.32) {
   osc.type = 'triangle';
   osc.frequency.value = freq;
 
-  gain.gain.setValueAtTime(
-    .0001,
-    audioCtx.currentTime
-  );
-
+  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(
-    .045,
-    audioCtx.currentTime + .025
+    0.035,
+    audioCtx.currentTime + 0.025
   );
-
   gain.gain.exponentialRampToValueAtTime(
-    .0001,
+    0.0001,
     audioCtx.currentTime + duration
   );
 
@@ -549,15 +544,17 @@ function playNote(freq,duration=.32) {
   gain.connect(audioCtx.destination);
 
   osc.start();
-  osc.stop(audioCtx.currentTime + duration + .02);
+  osc.stop(audioCtx.currentTime + duration + 0.02);
 }
 
 
-// START MUSIC
+// START MUSIC - ONLY ONE PLAYER ALLOWED
 
 async function startMusic() {
 
-  if (musicPlaying) return;
+  if (musicPlaying || startingMusic) return;
+
+  startingMusic = true;
 
   try {
 
@@ -574,30 +571,41 @@ async function startMusic() {
     musicPlaying = true;
     noteIndex = 0;
 
+    // Play immediately
+    playNote(notes[noteIndex]);
+
+    // Add a gentle bass note
+    playNote(notes[noteIndex] / 2, 0.42);
+
+    noteIndex++;
+
+    // Continue the melody exactly once
     melodyTimer = setInterval(() => {
 
-      playNote(
-        notes[noteIndex % notes.length],
-        .36
-      );
+      if (!audioCtx || audioCtx.state !== 'running') return;
+
+      const currentNote = notes[noteIndex % notes.length];
+
+      playNote(currentNote, 0.36);
 
       if (noteIndex % 4 === 0) {
-        playNote(
-          notes[noteIndex % notes.length] / 2,
-          .48
-        );
+        playNote(currentNote / 2, 0.42);
       }
 
       noteIndex++;
 
-    },390);
+    }, 420);
 
     $('soundBtn').textContent =
       '♫ CHRISTMAS MELODY IS PLAYING — TURN OFF';
 
-  } catch(error) {
+  } catch (error) {
 
-    console.log('Audio could not start:',error);
+    console.log('Music could not start:', error);
+
+  } finally {
+
+    startingMusic = false;
 
   }
 }
@@ -624,25 +632,30 @@ async function stopMusic() {
 }
 
 
-// AUTOPLAY ATTEMPT
+// TRY AUTOPLAY ON PAGE LOAD
 
 window.addEventListener('load', () => {
   startMusic();
 });
 
 
-// FIRST TAP FALLBACK IF AUTOPLAY IS BLOCKED
+// FIRST INTERACTION FALLBACK
+// IMPORTANT: Ignore the music button here to prevent double toggling.
 
-document.addEventListener(
-  'pointerdown',
-  startMusic,
-  {once:true}
-);
+document.addEventListener('pointerdown', (event) => {
+
+  if (event.target.closest('#soundBtn')) return;
+
+  startMusic();
+
+}, { once: true });
 
 
-// MUSIC ON/OFF BUTTON
+// MUSIC BUTTON ON/OFF
 
 $('soundBtn').addEventListener('click', async () => {
+
+  if (startingMusic) return;
 
   if (musicPlaying) {
     await stopMusic();
@@ -651,7 +664,6 @@ $('soundBtn').addEventListener('click', async () => {
   }
 
 });
-
 </script>
 
 </body>
