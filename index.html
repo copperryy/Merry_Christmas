@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,127 +6,565 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101a18">
 <title>A little Christmas thing for Yuki</title>
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
-  :root{--bg:#101a18;--screen:#182c27;--mint:#b8e0c5;--cream:#f6e9cf;--red:#d66b67;--gold:#e9c77b}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#233b32 0%,#101a18 65%);color:var(--cream);font-family:'VT323',monospace;display:grid;place-items:center;padding:26px 14px;overflow-x:hidden}
-  .snow{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 72% 8%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 42%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 32% 72%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 54% 88%,#fff 50%,transparent 60%);background-size:220px 220px;animation:snow 18s linear infinite}
-  @keyframes snow{to{background-position:0 220px}}
-  .wrap{width:min(100%,680px);position:relative;z-index:1}
-  .eyebrow{text-align:center;color:var(--mint);font:9px 'Press Start 2P';letter-spacing:1px;margin:0 0 18px}
-  .tv{background:#26332e;border:5px solid #46564b;border-radius:24px;padding:14px;box-shadow:0 12px 0 #0a100e,0 22px 50px #0008,inset 0 0 0 3px #18221e}
-  .bezel{background:#101714;border-radius:15px;padding:12px;box-shadow:inset 0 0 18px #000}
-  .screen{min-height:480px;position:relative;overflow:hidden;border-radius:48% / 7%;border:3px solid #40584b;background:radial-gradient(ellipse at center,#254238 0%,#14251f 72%);padding:36px 22px 28px;text-align:center;box-shadow:inset 0 0 38px #050b09,0 0 18px #a6d6b522}
-  .screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#0002 4px 5px);opacity:.42}
-  .content{position:relative;z-index:1;max-width:470px;margin:auto}
-  .pixel-tree{font-size:32px;line-height:1.2;filter:drop-shadow(0 0 8px #b7e0c566);margin:2px 0 16px}
-  h1{font:clamp(18px,4vw,25px)/1.7 'Press Start 2P';color:var(--cream);margin:8px 0 14px;text-shadow:3px 3px #7b4842}
-  .sub{font-size:25px;line-height:1.25;color:var(--mint);margin:0 auto 20px;max-width:390px}
-  .tiny{font:8px 'Press Start 2P';color:#9db6a5;letter-spacing:.4px}
-  .divider{width:90px;height:4px;background:var(--gold);margin:18px auto;box-shadow:0 5px #a17e47}
-  .question{font-size:30px;line-height:1.2;margin:16px 0 22px;color:#fff1d9}
-  .buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-  button{font:10px 'Press Start 2P';border:0;padding:15px 17px;cursor:pointer;transition:transform .15s,filter .15s}
-  button:hover{transform:translateY(-3px);filter:brightness(1.12)}
-  button:focus-visible{outline:3px solid white;outline-offset:4px}
-  .yes{background:var(--red);color:#fff8ed;box-shadow:0 5px #8f4545}
-  .no{background:#d8d0b8;color:#29332d;box-shadow:0 5px #89836e}
-  .gift{margin:22px auto 0;background:none;color:var(--gold);border:1px solid #b99a5c;padding:12px 14px;font-size:8px;box-shadow:0 4px #806b42}
-  .gift-art{font-size:54px;line-height:1.2;margin:14px 0;cursor:pointer;filter:drop-shadow(0 4px #0006)}
-  .gift-copy{font-size:25px;line-height:1.25;color:var(--mint);max-width:370px;margin:12px auto}
-  .status{min-height:28px;color:var(--gold);font-size:22px;margin-top:12px}
-  .controls{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 2px;color:#a9b7a9;font-size:18px}
-  .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8bd59a;box-shadow:0 0 8px #8bd59a;margin-right:7px}
-  .knob{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#788078,#303a34);border:2px solid #1a211d;box-shadow:0 2px 2px #0008}
-  .stand{width:150px;height:14px;background:#303d36;margin:0 auto;border-radius:0 0 8px 8px;box-shadow:0 7px 0 #18211c}
-  .foot{text-align:center;color:#8da395;font-size:19px;margin:22px 0 0}
-  .sound{display:block;margin:18px auto 0;background:transparent;border:1px solid #66816e;color:var(--mint);font-size:8px;box-shadow:0 4px #30483b}
-  .hidden{display:none!important}
-  @media(max-width:480px){.screen{min-height:500px;padding:30px 15px 24px}.tv{padding:9px}.bezel{padding:8px}.question{font-size:26px}button{font-size:9px;padding:14px 12px}}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --bg:#101a18;
+  --screen:#182c27;
+  --mint:#b8e0c5;
+  --cream:#f6e9cf;
+  --red:#d66b67;
+  --gold:#e9c77b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 20%,#233b32 0%,#101a18 65%);
+  color:var(--cream);
+  font-family:'VT323',monospace;
+  display:grid;
+  place-items:center;
+  padding:26px 14px;
+  overflow-x:hidden;
+}
+
+.snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.5;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),
+    radial-gradient(1px 1px at 72% 8%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 88% 42%,#fff 50%,transparent 60%),
+    radial-gradient(1px 1px at 32% 72%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 54% 88%,#fff 50%,transparent 60%);
+  background-size:220px 220px;
+  animation:snow 18s linear infinite;
+}
+
+@keyframes snow {
+  to { background-position:0 220px; }
+}
+
+.wrap {
+  width:min(100%,680px);
+  position:relative;
+  z-index:1;
+}
+
+.eyebrow {
+  text-align:center;
+  color:var(--mint);
+  font:9px 'Press Start 2P';
+  letter-spacing:1px;
+  margin:0 0 18px;
+}
+
+.tv {
+  background:#26332e;
+  border:5px solid #46564b;
+  border-radius:24px;
+  padding:14px;
+  box-shadow:0 12px 0 #0a100e,0 22px 50px #0008,inset 0 0 0 3px #18221e;
+}
+
+.bezel {
+  background:#101714;
+  border-radius:15px;
+  padding:12px;
+  box-shadow:inset 0 0 18px #000;
+}
+
+.screen {
+  min-height:480px;
+  position:relative;
+  overflow:hidden;
+  border-radius:48% / 7%;
+  border:3px solid #40584b;
+  background:radial-gradient(ellipse at center,#254238 0%,#14251f 72%);
+  padding:36px 22px 28px;
+  text-align:center;
+  box-shadow:inset 0 0 38px #050b09,0 0 18px #a6d6b522;
+}
+
+.screen:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,#0002 4px 5px);
+  opacity:.42;
+}
+
+.content {
+  position:relative;
+  z-index:1;
+  max-width:470px;
+  margin:auto;
+}
+
+.pixel-tree {
+  font-size:32px;
+  line-height:1.2;
+  filter:drop-shadow(0 0 8px #b7e0c566);
+  margin:2px 0 16px;
+}
+
+h1 {
+  font:clamp(18px,4vw,25px)/1.7 'Press Start 2P';
+  color:var(--cream);
+  margin:8px 0 14px;
+  text-shadow:3px 3px #7b4842;
+}
+
+.sub {
+  font-size:25px;
+  line-height:1.25;
+  color:var(--mint);
+  margin:0 auto 20px;
+  max-width:390px;
+}
+
+.tiny {
+  font:8px 'Press Start 2P';
+  color:#9db6a5;
+  letter-spacing:.4px;
+}
+
+.divider {
+  width:90px;
+  height:4px;
+  background:var(--gold);
+  margin:18px auto;
+  box-shadow:0 5px #a17e47;
+}
+
+.question {
+  font-size:30px;
+  line-height:1.2;
+  margin:16px 0 22px;
+  color:#fff1d9;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+button {
+  font:10px 'Press Start 2P';
+  border:0;
+  padding:15px 17px;
+  cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+}
+
+button:focus-visible {
+  outline:3px solid white;
+  outline-offset:4px;
+}
+
+.yes {
+  background:var(--red);
+  color:#fff8ed;
+  box-shadow:0 5px #8f4545;
+}
+
+.no {
+  background:#d8d0b8;
+  color:#29332d;
+  box-shadow:0 5px #89836e;
+}
+
+.gift {
+  margin:22px auto 0;
+  background:none;
+  color:var(--gold);
+  border:1px solid #b99a5c;
+  padding:12px 14px;
+  font-size:8px;
+  box-shadow:0 4px #806b42;
+}
+
+.gift-art {
+  font-size:54px;
+  line-height:1.2;
+  margin:14px 0;
+  cursor:pointer;
+  filter:drop-shadow(0 4px #0006);
+}
+
+.gift-copy {
+  font-size:25px;
+  line-height:1.25;
+  color:var(--mint);
+  max-width:370px;
+  margin:12px auto;
+}
+
+.status {
+  min-height:28px;
+  color:var(--gold);
+  font-size:22px;
+  margin-top:12px;
+}
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 8px 2px;
+  color:#a9b7a9;
+  font-size:18px;
+}
+
+.led {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#8bd59a;
+  box-shadow:0 0 8px #8bd59a;
+  margin-right:7px;
+}
+
+.knob {
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#788078,#303a34);
+  border:2px solid #1a211d;
+  box-shadow:0 2px 2px #0008;
+}
+
+.stand {
+  width:150px;
+  height:14px;
+  background:#303d36;
+  margin:0 auto;
+  border-radius:0 0 8px 8px;
+  box-shadow:0 7px 0 #18211c;
+}
+
+.foot {
+  text-align:center;
+  color:#8da395;
+  font-size:19px;
+  margin:22px 0 0;
+}
+
+.sound {
+  display:block;
+  margin:18px auto 0;
+  background:transparent;
+  border:1px solid #66816e;
+  color:var(--mint);
+  font-size:8px;
+  box-shadow:0 4px #30483b;
+}
+
+.hidden {
+  display:none!important;
+}
+
+@media(max-width:480px) {
+  .screen {
+    min-height:500px;
+    padding:30px 15px 24px;
+  }
+
+  .tv { padding:9px; }
+  .bezel { padding:8px; }
+  .question { font-size:26px; }
+
+  button {
+    font-size:9px;
+    padding:14px 12px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="snow"></div>
+
 <main class="wrap">
+
   <p class="eyebrow">✦ A CHRISTMAS MESSAGE ✦</p>
+
   <div class="tv">
     <div class="bezel">
+
       <section class="screen" aria-live="polite">
+
+        <!-- FIRST PAGE -->
+
         <div class="content" id="intro">
+
           <div class="pixel-tree">🎄</div>
+
           <p class="tiny">DECEMBER 24 // A LITTLE SURPRISE</p>
+
           <h1>Hey, Yuki.</h1>
-          <p class="sub">I made a tiny corner of the universe just for you.</p>
+
+          <p class="sub">
+            I made a tiny corner of the universe just for you.
+          </p>
+
           <div class="divider"></div>
-          <p class="question">Merry Christmas<br>♡</p>
-          <p class="sub" style="font-size:22px">There's something I've been wanting to ask you...</p>
-          <button class="yes" id="revealQuestion">OPEN YOUR MESSAGE</button>
+
+          <p class="question">
+            Merry Christmas<br>♡
+          </p>
+
+          <p class="sub" style="font-size:22px">
+            There's something I've been wanting to ask you...
+          </p>
+
+          <button class="yes" id="revealQuestion">
+            OPEN YOUR MESSAGE
+          </button>
+
         </div>
+
+
+        <!-- SECOND PAGE - MODIFIED -->
 
         <div class="content hidden" id="ask">
+
           <div class="pixel-tree">❄️ ❤️ ❄️</div>
+
           <p class="tiny">ONE QUESTION, FROM ME TO YOU</p>
+
           <h1>Yuki,</h1>
-          <p class="question">Will you be my girlfriend?</p>
-          <p class="sub" style="font-size:21px">You make ordinary days feel a little more magical. I'd love to make more memories with you.</p>
+
+          <!-- MIDDLE TEXT FIRST -->
+
+          <p class="sub" style="font-size:23px;line-height:1.4">
+            You make ordinary days feel a little more magical.
+            I'd love to make more memories with you.
+          </p>
+
+          <div class="divider"></div>
+
+          <!-- QUESTION AFTER MIDDLE TEXT -->
+
+          <p class="question">
+            Will you be my girlfriend?
+          </p>
+
           <div class="buttons">
-            <button class="yes" id="yesBtn">YES ♡</button>
-            <button class="no" id="noBtn">NOT SURE</button>
+
+            <button class="yes" id="yesBtn">
+              YES ♡
+            </button>
+
+            <button class="no" id="noBtn">
+              NOT SURE
+            </button>
+
           </div>
+
           <p class="status" id="answerStatus"></p>
+
         </div>
+
+
+        <!-- THIRD PAGE -->
 
         <div class="content hidden" id="accepted">
+
           <div class="pixel-tree">💗 ✨ 💗</div>
+
           <p class="tiny">NEW PLAYER TWO UNLOCKED?</p>
+
           <h1>You made<br>my Christmas.</h1>
-          <p class="sub">Thank you, Yuki. Here's to little adventures, silly laughs, and a whole lot of happy moments. ♡</p>
-          <button class="gift" id="showGift">YOUR LITTLE PRESENT ↓</button>
-          <div class="gift-art hidden" id="giftArt">🎁</div>
-          <p class="gift-copy hidden" id="giftCopy">A tiny promise: one cozy date, one treat of your choice, and my best effort to make you smile. Merry Christmas, Yuki. ♡</p>
+
+          <p class="sub">
+            Thank you, Yuki. Here's to little adventures,
+            silly laughs, and a whole lot of happy moments. ♡
+          </p>
+
+          <button class="gift" id="showGift">
+            YOUR LITTLE PRESENT ↓
+          </button>
+
+          <div class="gift-art hidden" id="giftArt">
+            🎁
+          </div>
+
+          <p class="gift-copy hidden" id="giftCopy">
+            A tiny promise: one cozy date, one treat of your choice,
+            and my best effort to make you smile.
+            Merry Christmas, Yuki. ♡
+          </p>
+
         </div>
+
       </section>
-      <div class="controls"><span><i class="led"></i>ON AIR</span><span>YUKI-TV&nbsp; // &nbsp;CH 12</span><span class="knob"></span></div>
+
+      <div class="controls">
+        <span><i class="led"></i>ON AIR</span>
+        <span>YUKI-TV&nbsp; // &nbsp;CH 12</span>
+        <span class="knob"></span>
+      </div>
+
     </div>
   </div>
-  <div class="stand"></div>
-  <button class="sound" id="soundBtn">♫ TURN ON THE LITTLE CHRISTMAS MELODY</button>
-  <p class="foot">made with a little courage & a lot of care</p>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-function show(id){['intro','ask','accepted'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-$('revealQuestion').addEventListener('click',()=>show('ask'));
-$('yesBtn').addEventListener('click',()=>show('accepted'));
-$('noBtn').addEventListener('click',()=>{$('answerStatus').textContent="That's okay. Take all the time you need. ♡";});
-$('showGift').addEventListener('click',()=>{$('giftArt').classList.remove('hidden');$('giftCopy').classList.remove('hidden');$('showGift').classList.add('hidden')});
 
-// Original, gentle chiptune-style melody synthesized in the browser.
-// Browsers require a tap before audio can start; no external audio file is needed.
-let audioCtx=null, melodyTimer=null, noteIndex=0;
-const notes=[523.25,659.25,783.99,659.25,587.33,659.25,698.46,587.33,523.25,392,440,523.25,493.88,440,392,440];
-function playNote(freq,duration=.32){
-  if(!audioCtx)return;
-  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-  osc.type='triangle';osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.025);
-  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
-  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration+.02);
+  <div class="stand"></div>
+
+  <button class="sound" id="soundBtn">
+    ♫ TURN ON THE LITTLE CHRISTMAS MELODY
+  </button>
+
+  <p class="foot">
+    made with a little courage & a lot of care
+  </p>
+
+</main>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  ['intro','ask','accepted'].forEach(x =>
+    $(x).classList.toggle('hidden',x !== id)
+  );
 }
-$('soundBtn').addEventListener('click',async()=>{
-  if(!audioCtx){
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    await audioCtx.resume();
-    noteIndex=0;
-    melodyTimer=setInterval(()=>{playNote(notes[noteIndex%notes.length],.36);if(noteIndex%4===0)playNote(notes[noteIndex%notes.length]/2,.48);noteIndex++},390);
-    $('soundBtn').textContent='♫ CHRISTMAS MELODY IS PLAYING — TURN OFF';
-  }else{
-    clearInterval(melodyTimer);melodyTimer=null;await audioCtx.close();audioCtx=null;
-    $('soundBtn').textContent='♫ TURN ON THE LITTLE CHRISTMAS MELODY';
-  }
+
+// FIRST PAGE TO SECOND PAGE
+
+$('revealQuestion').addEventListener('click', () => {
+  show('ask');
 });
+
+// YES BUTTON
+
+$('yesBtn').addEventListener('click', () => {
+  show('accepted');
+});
+
+// NOT SURE BUTTON
+
+$('noBtn').addEventListener('click', () => {
+  $('answerStatus').textContent =
+    "That's okay. Take all the time you need. ♡";
+});
+
+// GIFT REVEAL
+
+$('showGift').addEventListener('click', () => {
+  $('giftArt').classList.remove('hidden');
+  $('giftCopy').classList.remove('hidden');
+  $('showGift').classList.add('hidden');
+});
+
+
+// ORIGINAL GENTLE CHIPTUNE CHRISTMAS MELODY
+
+let audioCtx = null;
+let melodyTimer = null;
+let noteIndex = 0;
+
+const notes = [
+  523.25,659.25,783.99,659.25,
+  587.33,659.25,698.46,587.33,
+  523.25,392,440,523.25,
+  493.88,440,392,440
+];
+
+function playNote(freq,duration=.32) {
+
+  if (!audioCtx) return;
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(
+    .045,
+    audioCtx.currentTime + .025
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,
+    audioCtx.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration + .02);
+}
+
+
+// SOUND BUTTON ON/OFF
+
+$('soundBtn').addEventListener('click',async () => {
+
+  if (!audioCtx) {
+
+    audioCtx = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    await audioCtx.resume();
+
+    noteIndex = 0;
+
+    melodyTimer = setInterval(() => {
+
+      playNote(notes[noteIndex % notes.length],.36);
+
+      if (noteIndex % 4 === 0) {
+        playNote(notes[noteIndex % notes.length] / 2,.48);
+      }
+
+      noteIndex++;
+
+    },390);
+
+    $('soundBtn').textContent =
+      '♫ CHRISTMAS MELODY IS PLAYING — TURN OFF';
+
+  } else {
+
+    clearInterval(melodyTimer);
+    melodyTimer = null;
+
+    await audioCtx.close();
+    audioCtx = null;
+
+    $('soundBtn').textContent =
+      '♫ TURN ON THE LITTLE CHRISTMAS MELODY';
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>
